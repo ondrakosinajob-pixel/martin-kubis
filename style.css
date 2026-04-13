@@ -224,7 +224,7 @@ footer[id] {
   background: var(--teal-dark);
   border-color: var(--teal-dark);
   box-shadow: var(--shadow-teal);
-  transform: translateY(-1px);
+  transform: scale(1.5);
 }
 
 /* Ghost (on dark) */
@@ -236,6 +236,7 @@ footer[id] {
 .btn--ghost:hover {
   background: rgba(255,255,255,0.06);
   border-color: rgba(255,255,255,0.5);
+  transform: scale(1.5);
 }
 
 /* Ghost dark (on light) */
@@ -474,8 +475,38 @@ footer[id] {
   margin-bottom: 24px;
 }
 
+.hero__title > :not(.hero__location) {
+  display: inline-block;
+  animation: slideInLeft 800ms var(--ease) forwards;
+}
+
 .hero__location {
   color: var(--teal);
+  display: inline-block;
+  animation: slideInRight 800ms var(--ease) 200ms forwards;
+  opacity: 0;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .hero__sub {
@@ -535,7 +566,7 @@ footer[id] {
               transform var(--dur) var(--ease);
   position: relative;
   overflow: hidden;
-  cursor: default;
+  cursor: pointer;
 }
 
 .service-card::before {
@@ -555,7 +586,7 @@ footer[id] {
 .service-card:hover {
   border-color: rgba(77,184,196,0.3);
   box-shadow: var(--shadow), var(--shadow-teal);
-  transform: translateY(-3px);
+  transform: scale(1.25);
 }
 
 .service-card:hover::before {
@@ -818,11 +849,14 @@ footer[id] {
   border-radius: var(--radius-lg);
   padding: 32px;
   position: relative;
-  transition: border-color var(--dur) var(--ease);
+  transition: border-color var(--dur) var(--ease),
+              transform var(--dur) var(--ease);
+  cursor: pointer;
 }
 
 .review-card:hover {
   border-color: rgba(77,184,196,0.2);
+  transform: scale(1.25);
 }
 
 .review-card__quote {

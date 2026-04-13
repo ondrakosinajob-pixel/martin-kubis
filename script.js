@@ -168,4 +168,39 @@
     });
   });
 
+
+  /* ── SERVICE CARDS: click to contact ──── */
+  document.querySelectorAll('.service-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      const kontakt = document.getElementById('kontakt');
+      if (kontakt) {
+        const navH = nav ? nav.offsetHeight : 64;
+        const top = kontakt.getBoundingClientRect().top + window.scrollY - navH;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+
+
+  /* ── REVIEW CARDS: external links ────── */
+  document.querySelectorAll('.review-card').forEach(function (card, index) {
+    let url = '';
+    // Find which platform this review belongs to
+    const reviewText = card.querySelector('.review-card__text').textContent;
+    const source = card.querySelector('.review-card__source').textContent.trim();
+
+    if (source === 'Seznam Firmy') {
+      url = 'https://www.firmy.cz/detail/13277685-martin-kubis-dolni-benesov.html#hodnoceni';
+    } else if (source === 'Google') {
+      url = 'https://share.google/q5cLf1raKrNA517lh';
+    }
+
+    if (url) {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function () {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+  });
+
 })();
